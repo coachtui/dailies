@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Construction Report</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Comprehensive Daily Construction Report Template</h1>
+            <nav class="tabs">
+                <button type="button" class="tab-btn active" data-tab="current">Current Report</button>
+                <button type="button" class="tab-btn" data-tab="history">History</button>
+            </nav>
+        </header>
+
+        <!-- Current Report View -->
+        <div id="currentTab" class="tab-content active">
+        <form id="constructionReportForm">
+            <!-- Report Information Section -->
+            <section class="form-section">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reportDate">Date</label>
+                        <input type="date" id="reportDate" name="reportDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reportNo">Report No.</label>
+                        <input type="text" id="reportNo" name="reportNo" required inputmode="text" autocomplete="off">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" name="location" required inputmode="text" autocapitalize="words">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contractor Information Section -->
+            <section class="form-section">
+                <h2>Contractor Information</h2>
+                <div class="section-content">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company">Company</label>
+                            <input type="text" id="company" name="company" autocapitalize="words">
+                        </div>
+                        <div class="form-group">
+                            <label for="contractorRef">Contractor Ref. Number</label>
+                            <input type="text" id="contractorRef" name="contractorRef" inputmode="text">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cityFile">City File Number</label>
+                            <input type="text" id="cityFile" name="cityFile">
+                        </div>
+                        <div class="form-group">
+                            <label for="proposalNo">Proposal Number</label>
+                            <input type="text" id="proposalNo" name="proposalNo">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- General Information Section -->
+            <section class="form-section">
+                <h2>General Information</h2>
+                <div class="section-content">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Working Day?</label>
+                            <div class="radio-group">
+                                <label>
+                                    <input type="radio" name="workingDay" value="yes"> Yes
+                                </label>
+                                <label>
+                                    <input type="radio" name="workingDay" value="no"> No
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="impact">Impact</label>
+                            <input type="text" id="impact" name="impact">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="weatherConditions">Weather Conditions</label>
+                            <input type="text" id="weatherConditions" name="weatherConditions">
+                        </div>
+                        <div class="form-group">
+                            <label for="tempLow">Temperature Low °F</label>
+                            <input type="number" id="tempLow" name="tempLow" min="-50" max="150" inputmode="numeric">
+                        </div>
+                        <div class="form-group">
+                            <label for="tempHigh">Temperature High °F</label>
+                            <input type="number" id="tempHigh" name="tempHigh" min="-50" max="150" inputmode="numeric">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="weatherComments">Comments</label>
+                            <textarea id="weatherComments" name="weatherComments" rows="3" autocapitalize="sentences"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Equipment Used Section -->
+            <section class="form-section">
+                <h2>Equipment Used</h2>
+                <div class="section-content">
+                    <div class="table-controls">
+                        <button type="button" id="addEquipmentRow" class="btn btn-secondary">+ Add Equipment Row</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="equipmentTable">
+                            <thead>
+                                <tr>
+                                    <th>Name/Type</th>
+                                    <th>Make</th>
+                                    <th>Model</th>
+                                    <th>Hours Worked</th>
+                                    <th>Type of Work Performed</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="equipmentTableBody">
+                                <!-- Rows will be added dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Coordination With Outside Agencies Section -->
+            <section class="form-section">
+                <h2>Coordination With Outside Agencies</h2>
+                <div class="section-content">
+                    <div class="form-group full-width">
+                        <textarea id="coordination" name="coordination" rows="6" autocapitalize="sentences"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Work Activity Section -->
+            <section class="form-section">
+                <h2>Work Activity</h2>
+                <div class="section-content">
+                    <div class="form-group full-width">
+                        <textarea id="workActivity" name="workActivity" rows="6" autocapitalize="sentences"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Additional Remarks Section -->
+            <section class="form-section">
+                <h2>Additional Remarks</h2>
+                <div class="section-content">
+                    <div class="form-group full-width">
+                        <textarea id="additionalRemarks" name="additionalRemarks" rows="6" autocapitalize="sentences"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Preparer Information Section -->
+            <section class="form-section">
+                <h2>Preparer Information</h2>
+                <div class="section-content">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="preparerName">Preparer Name</label>
+                            <input type="text" id="preparerName" name="preparerName" autocapitalize="words" autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="preparerTitle">Title</label>
+                            <input type="text" id="preparerTitle" name="preparerTitle" autocapitalize="words">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Signature</label>
+                            <div class="signature-container">
+                                <canvas id="signatureCanvas"></canvas>
+                                <button type="button" id="clearSignature" class="btn btn-secondary btn-sm">Clear Signature</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="signatureDate">Date</label>
+                            <input type="date" id="signatureDate" name="signatureDate" readonly>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button type="button" id="submitForm" class="btn btn-success">Submit Report</button>
+                <button type="button" id="saveForm" class="btn btn-primary">Save Draft</button>
+                <button type="button" id="printForm" class="btn btn-secondary">Print Report</button>
+                <button type="button" id="exportForm" class="btn btn-secondary">Export JSON</button>
+                <button type="button" id="clearForm" class="btn btn-danger">Clear Form</button>
+            </div>
+        </form>
+
+        <footer>
+            <p class="auto-save-indicator">
+                <span id="autoSaveStatus"></span>
+            </p>
+        </footer>
+        </div>
+
+        <!-- History View -->
+        <div id="historyTab" class="tab-content">
+            <div class="history-container">
+                <h2>Report History</h2>
+                <div id="historyList" class="history-list">
+                    <!-- History items will be added dynamically -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- View Report Modal -->
+    <div id="viewReportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>View Report</h2>
+                <button type="button" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modalReportContent">
+                <!-- Report details will be inserted here -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="modalExportBtn" class="btn btn-primary">Export JSON</button>
+                <button type="button" id="modalRestoreBtn" class="btn btn-secondary">Restore to Form</button>
+                <button type="button" class="modal-close btn btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/signature.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "daily-construction-report",
+  "version": "1.0.0",
+  "description": "Daily Construction Report Web Application",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve . -p ${PORT:-3000}",
+    "dev": "npx serve . -p 3000"
+  },
+  "keywords": [
+    "construction",
+    "report",
+    "form"
+  ],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=14.x"
+  }
+}
